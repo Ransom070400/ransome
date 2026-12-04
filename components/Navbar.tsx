@@ -85,13 +85,6 @@ export default function Navbar() {
             Software
           </Link>
 
-          <Link
-            href="/writing"
-            className={`hidden rounded-full border px-4 py-2 text-sm font-medium text-ink transition-all duration-300 md:inline-block ${surface}`}
-          >
-            Writing
-          </Link>
-
           <a
             href="#contact"
             className="hidden rounded-full bg-ink px-4 py-2 text-sm font-medium text-white transition-transform hover:scale-[1.03] md:inline-block"
@@ -151,7 +144,6 @@ export default function Navbar() {
 
             {[
               { href: "/software", label: "Software portfolio" },
-              { href: "/writing", label: "Writing" },
               { href: "/slides", label: "Slides" },
             ].map((page) => (
               <Link

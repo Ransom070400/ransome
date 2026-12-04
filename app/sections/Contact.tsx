@@ -162,9 +162,6 @@ export default function Contact() {
         <p>Based in Nigeria 🇳🇬 · available worldwide</p>
 
         <nav className="flex items-center gap-5" aria-label="More pages">
-          <Link href="/writing" className="transition-colors hover:text-ink">
-            Writing
-          </Link>
           <Link href="/slides" className="transition-colors hover:text-ink">
             Slides
           </Link>
