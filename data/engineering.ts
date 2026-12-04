@@ -108,6 +108,11 @@ export const moments: Moment[] = [
   },
 ];
 
+export interface BuildLink {
+  label: string;
+  href: string;
+}
+
 export interface Build {
   id: string;
   name: string;
@@ -116,10 +121,93 @@ export interface Build {
   /** Short, concrete engineering points — what is actually interesting. */
   details: string[];
   stack: string[];
-  link?: string;
-  github?: string;
+  links: BuildLink[];
 }
 
+/** Apps that run on a real robot. */
+export const robotApps: Build[] = [
+  {
+    id: "cheta",
+    name: "cheta",
+    kind: "Python library · on PyPI",
+    summary:
+      "On-device face and voice recognition, memory and forgetting for Reachy Mini apps. The robot knows who is in front of it, remembers facts about them, and forgets them completely on request.",
+    details: [
+      "Only encrypted embeddings are stored, never raw images or audio",
+      "Consent-gated enrolment with liveness checks; forgetting is a hard delete",
+      "Runs fully offline on onnxruntime + OpenCV, light enough for a Raspberry Pi",
+    ],
+    stack: ["Python", "Computer vision", "Speaker recognition", "ONNX"],
+    links: [
+      { label: "code", href: "https://github.com/Ransom070400/cheta" },
+      { label: "pypi", href: "https://pypi.org/project/cheta/" },
+    ],
+  },
+  {
+    id: "ante",
+    name: "Ante",
+    kind: "Conversational robot",
+    summary:
+      "A Reachy Mini you can ask anything out loud. Its hearing and thinking run on a decentralised inference network rather than one company's data centre.",
+    details: [
+      "Local server that speaks the OpenAI Realtime protocol, backed by 0G",
+      "Speech-to-text, LLM reasoning and on-robot speech synthesis as one voice loop",
+      "Drop-in for the official conversation app, keeping its tools and motion",
+    ],
+    stack: ["Python", "Realtime voice", "LLMs", "Whisper"],
+    links: [
+      { label: "code", href: "https://github.com/Ransom070400/Ante" },
+      { label: "space", href: "https://huggingface.co/spaces/Ransom070/Ante" },
+    ],
+  },
+  {
+    id: "hunu",
+    name: "Hụnụ",
+    kind: "Accessibility · Sign language",
+    summary:
+      "Igbo for “see and hear”. A two-way interpreter helper: live captions of speech for a Deaf person, and recognition of taught sign phrases, spoken aloud for a hearing person.",
+    details: [
+      "In-browser Whisper speech recognition in a web worker",
+      "Hand-landmark sign recognition with DTW + k-NN, teachable on the spot",
+      "Tested signal-processing core: segmentation, features, matching",
+    ],
+    stack: ["JavaScript", "Whisper", "Gesture recognition", "Accessibility"],
+    links: [
+      { label: "code", href: "https://github.com/Ransom070400/hunu" },
+      { label: "space", href: "https://huggingface.co/spaces/Ransom070/hunu" },
+    ],
+  },
+  {
+    id: "aya",
+    name: "Aya",
+    kind: "Generative performance",
+    summary:
+      "Ask for a song and a language model writes the words, melody, chords and choreography. Then the robot sings it out loud and dances to it.",
+    details: [
+      "Spoken request → Whisper → LLM composition → singing + dance on the robot",
+      "Structured generation of lyrics, melody and motion from one prompt",
+    ],
+    stack: ["Python", "LLMs", "Speech", "Motion"],
+    links: [{ label: "space", href: "https://huggingface.co/spaces/Ransom070/Aya" }],
+  },
+  {
+    id: "reachyconverse",
+    name: "Reachyconverse",
+    kind: "Voice assistant · 0G Onsite",
+    summary:
+      "A voice-first assistant built for the 0G Onsite: talk to the robot, and the reply comes back through its speaker in real time.",
+    details: [
+      "Whisper STT + chat completion on 0G Compute",
+      "Audio streamed to and from the robot over WebRTC",
+    ],
+    stack: ["JavaScript", "WebRTC", "Speech", "LLMs"],
+    links: [
+      { label: "space", href: "https://huggingface.co/spaces/Ransom070/reachyconverse" },
+    ],
+  },
+];
+
+/** AI products and developer tooling. */
 export const builds: Build[] = [
   {
     id: "askzero",
@@ -132,9 +220,11 @@ export const builds: Build[] = [
       "Provider attestation surfaced to the user instead of a black box",
       "Durable conversation context persisted to 0G Storage",
     ],
-    stack: ["TypeScript", "React Native", "0G Compute", "LLM inference"],
-    link: "https://askzerochat.xyz",
-    github: "https://github.com/Ransom070400/AskZero",
+    stack: ["TypeScript", "React Native", "LLM inference"],
+    links: [
+      { label: "code", href: "https://github.com/Ransom070400/AskZero" },
+      { label: "live", href: "https://askzerochat.xyz" },
+    ],
   },
   {
     id: "knitnode",
@@ -147,23 +237,21 @@ export const builds: Build[] = [
       "Native addon for the hot path, TypeScript API on top",
       "Building block for retrieval / RAG without a hosted vector DB",
     ],
-    stack: ["TypeScript", "Node native addon", "HNSW", "0G Storage"],
-    github: "https://github.com/Ransom070400/knitnode",
+    stack: ["TypeScript", "Native addon", "HNSW", "RAG"],
+    links: [{ label: "code", href: "https://github.com/Ransom070400/knitnode" }],
   },
   {
-    id: "reachy-0g",
-    name: "Reachy Mini × 0G",
-    kind: "Robotics · Physical AI",
+    id: "0g-cli-setup",
+    name: "0G in your terminal",
+    kind: "Developer tooling · AI agents",
     summary:
-      "Connecting a physical robot to hosted models: camera and microphone in, model response out as speech, head movement and expression.",
+      "One API key, 100+ models, in the coding agents developers already use: Claude Code, Codex, OpenCode, Kilo and Kimi Code.",
     details: [
-      "Vision, speech and chat models routed through an OpenAI-compatible endpoint",
-      "Model output mapped to motion and voice on the robot",
-      "Taught to developers in virtual and in-person workshops",
+      "One-command installer plus hand-tested configs for each agent",
+      "Maps which models each tool can use across OpenAI and Anthropic API formats",
     ],
-    stack: ["Python", "JavaScript", "Reachy Mini SDK", "Multimodal models"],
-    link: "/slides/0g-reachy-mini",
-    github: "https://github.com/0gfoundation/reachy-mini-hackathon",
+    stack: ["Shell", "Coding agents", "LLM APIs"],
+    links: [{ label: "code", href: "https://github.com/Ransom070400/0g-cli-setup" }],
   },
 ];
 
