@@ -19,7 +19,7 @@ export default async function WritingPage() {
   return (
     <main className="mx-auto max-w-3xl px-6 py-20 sm:py-24">
       <Link
-        href="/"
+        href="/devrel"
         className="label inline-flex items-center gap-2 text-muted transition-colors hover:text-ink"
       >
         <span aria-hidden>&#8592;</span> Back to portfolio

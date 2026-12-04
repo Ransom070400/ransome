@@ -127,3 +127,38 @@ body {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ---- /engineering ---------------------------------------------------- */
+
+.eng {
+  /* Sit above the page grain, which is tuned for the light canvas. */
+  isolation: isolate;
+}
+.eng .mono {
+  font-family: var(--font-eng-mono), ui-monospace, monospace;
+}
+.eng ::selection {
+  background: var(--mint-deep);
+  color: var(--ink);
+}
+/* Faint blueprint grid behind the hero. */
+.eng-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 30% 20%, #000 30%, transparent 75%);
+}
+.eng-cursor {
+  display: inline-block;
+  width: 0.6ch;
+  height: 1.05em;
+  vertical-align: -0.15em;
+  background: var(--mint-deep);
+  animation: eng-blink 1.1s steps(1) infinite;
+}
+@keyframes eng-blink {
+  50% {
+    opacity: 0;
+  }
+}

@@ -79,6 +79,13 @@ export default function Navbar() {
         <div className="flex items-center gap-2">
           {/* Standalone pages — the rail and sheet only cover on-page sections. */}
           <Link
+            href="/software"
+            className={`hidden rounded-full border px-4 py-2 text-sm font-medium text-ink transition-all duration-300 md:inline-block ${surface}`}
+          >
+            Software
+          </Link>
+
+          <Link
             href="/writing"
             className={`hidden rounded-full border px-4 py-2 text-sm font-medium text-ink transition-all duration-300 md:inline-block ${surface}`}
           >
@@ -143,6 +150,7 @@ export default function Navbar() {
             <div className="my-2 border-t border-line" />
 
             {[
+              { href: "/software", label: "Software portfolio" },
               { href: "/writing", label: "Writing" },
               { href: "/slides", label: "Slides" },
             ].map((page) => (
