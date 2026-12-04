@@ -85,19 +85,19 @@ export interface Moment {
 /** Photos from workshops and builds, each linked to the original post on X. */
 export const moments: Moment[] = [
   {
+    src: "/images/software/lagos-onsite-cover.jpg",
+    alt: "A Reachy Mini robot in the foreground while a speaker presents to builders at 0G Onsite Lagos",
+    caption:
+      "0G Onsite Lagos, day one: robotics. Builders shipped their own ideas to Reachy Mini on the 0G Compute API",
+    date: "May 2026",
+    href: "https://x.com/ezeransome/status/2060272990814663064",
+  },
+  {
     src: "/images/software/reachy-mini-build.jpg",
     alt: "Ransom at a desk with a laptop and a Reachy Mini robot",
     caption: "Building a Reachy Mini app",
     date: "Aug 2026",
     href: "https://x.com/ezeransome/status/2091637708011557266",
-  },
-  {
-    src: "/images/software/lagos-onsite-room.jpg",
-    alt: "Builders working on laptops at the 0G Onsite in Lagos",
-    caption:
-      "0G Onsite Lagos, day one: robotics. Builders shipped their own ideas to Reachy Mini on the 0G Compute API",
-    date: "May 2026",
-    href: "https://x.com/ezeransome/status/2060272990814663064",
   },
   {
     src: "/images/software/lagos-onsite-0g.jpg",
