@@ -13,9 +13,9 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Ransom Eze — Software Engineer · Robotics, Open Source, AI",
+  title: "Ransom Eze — Full-Stack Software Engineer · Robotics, AI, Open Source",
   description:
-    "Software engineer across robotics, AI and open source: building intelligent systems, contributing to the tools the field runs on, and teaching developers to build with robots.",
+    "Full-stack software engineer across robotics, AI and open source: building intelligent systems end to end, contributing to the tools the field runs on, and teaching developers to build with robots.",
   openGraph: {
     title: "Ransom Eze — Software Engineer · Robotics, Open Source, AI",
     description:

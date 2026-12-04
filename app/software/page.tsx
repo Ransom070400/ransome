@@ -4,6 +4,7 @@ import {
   ArrowUpRight,
   Bot,
   Cpu,
+  Layers,
   GitPullRequest,
   Mail,
   MapPin,
@@ -40,6 +41,11 @@ const pillars = [
     icon: Bot,
     title: "Robotics",
     body: "Physical AI: giving robots the ability to see, listen, speak and move with intelligence, from SDK internals to finished, model-driven apps.",
+  },
+  {
+    icon: Layers,
+    title: "Full stack",
+    body: "Shipping complete products: React and React Native frontends, Node and Python backends, databases, auth, realtime and on-chain logic.",
   },
   {
     icon: GitPullRequest,
@@ -149,12 +155,14 @@ export default function EngineeringPage() {
               Ransom Eze.
               <br />
               <span className="text-white/50">
-                Software engineer for robots, open source and AI.
+                Full-stack engineer for robots, AI and open source.
               </span>
             </h1>
             <p className="mt-8 max-w-2xl text-lg leading-relaxed text-white/70">
               I build where AI meets the real world: robotics, AI
-              infrastructure and production software, across the full stack.
+              infrastructure and production software. I&apos;m full stack, so I
+              take products end to end, from mobile and web frontends to the
+              backends, APIs and data behind them.
               I contribute to the open-source tools the field runs on, and I
               teach developers to build intelligent robots, online and in
               person.
@@ -162,10 +170,11 @@ export default function EngineeringPage() {
           </Reveal>
 
           <Reveal delay={0.15}>
-            <dl className="mono mt-12 grid max-w-3xl grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 text-sm sm:grid-cols-4">
+            <dl className="mono mt-12 grid max-w-4xl grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 text-sm sm:grid-cols-3 lg:grid-cols-5">
               {[
                 ["robotics", "physical ai"],
                 ["ai", "models → production"],
+                ["full stack", "web · mobile · api"],
                 ["open source", "robotics · ml"],
                 ["teaching", "virtual + irl"],
               ].map(([k, v]) => (
@@ -200,7 +209,7 @@ export default function EngineeringPage() {
 
       {/* ------------------------------------------------------------ Pillars */}
       <section className="mx-auto max-w-6xl px-6 py-20">
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {pillars.map((p, i) => (
             <Reveal key={p.title} delay={i * 0.08} className="h-full">
               <div className="h-full rounded-2xl border border-white/10 bg-white/[0.03] p-6">
@@ -236,10 +245,10 @@ export default function EngineeringPage() {
 
       {/* ------------------------------------------------------------- Builds */}
       <section id="builds" className="mx-auto max-w-6xl px-6 py-20">
-        <SectionTitle n="02">AI products &amp; tooling</SectionTitle>
-        <div className="grid gap-4 lg:grid-cols-3">
+        <SectionTitle n="02">AI &amp; full-stack products</SectionTitle>
+        <div className="grid gap-4 md:grid-cols-2">
           {builds.map((b, i) => (
-            <Reveal key={b.id} delay={i * 0.08} className="h-full">
+            <Reveal key={b.id} delay={(i % 2) * 0.08} className="h-full">
               <BuildCard b={b} />
             </Reveal>
           ))}
@@ -389,7 +398,7 @@ export default function EngineeringPage() {
           <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.06] to-transparent p-10 sm:p-14">
             <p className="mono text-sm text-mint-deep">$ ./contact --hire</p>
             <h2 className="mt-4 max-w-3xl font-display text-4xl font-bold tracking-tight text-balance sm:text-5xl">
-              Building robots, AI systems or developer tools — or want a Reachy Mini workshop? Let&apos;s talk.
+              Building robots, AI systems or full-stack products — or want a Reachy Mini workshop? Let&apos;s talk.
             </h2>
             <div className="mono mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm">
               <a href={`mailto:${email}`} className="inline-flex items-center gap-2 text-white/80 hover:text-white">

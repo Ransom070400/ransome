@@ -10,7 +10,7 @@ const paths = [
     href: "/software",
     kicker: "Software engineering",
     title: "Robotics, open source & AI",
-    body: "Robotics, AI systems and open-source engineering, from robot SDKs to production AI products.",
+    body: "Full-stack engineering across robotics, AI and open source, from robot SDKs to production web and mobile products.",
     tone: "bg-bg-dark text-white",
     kickerTone: "text-mint-deep",
     bodyTone: "text-white/65",

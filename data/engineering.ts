@@ -241,6 +241,20 @@ export const builds: Build[] = [
     links: [{ label: "code", href: "https://github.com/Ransom070400/knitnode" }],
   },
   {
+    id: "pingou",
+    name: "Pingou",
+    kind: "Full-stack · Mobile",
+    summary:
+      "A networking app for events: share profiles instantly by QR code or NFC tap, and earn rewards for real-world connections.",
+    details: [
+      "React Native / Expo app with auth, onboarding and realtime updates",
+      "Supabase backend with Postgres, plus QR scanning and NFC sharing",
+      "Move smart contract for on-chain profiles and rewards",
+    ],
+    stack: ["React Native", "TypeScript", "Supabase", "Move"],
+    links: [{ label: "code", href: "https://github.com/Ransom070400/pingou" }],
+  },
+  {
     id: "0g-cli-setup",
     name: "0G in your terminal",
     kind: "Developer tooling · AI agents",
@@ -286,12 +300,14 @@ export const stack: StackGroup[] = [
     ],
   },
   {
-    label: "Engineering",
+    label: "Full stack",
     items: [
-      "Full-stack web & mobile",
-      "APIs & SDKs",
-      "Realtime systems",
-      "Web3 & decentralized infra",
+      "React · Next.js",
+      "React Native · Expo",
+      "Node.js · Python backends",
+      "Postgres · Supabase",
+      "REST, WebSocket & realtime APIs",
+      "Smart contracts (Solidity, Move)",
     ],
   },
 ];
