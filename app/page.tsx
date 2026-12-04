@@ -1,10 +1,20 @@
 import Link from "next/link";
+import { Unbounded } from "next/font/google";
 import { ArrowUpRight } from "lucide-react";
+import AnimatedName from "@/components/AnimatedName";
+import Reveal from "@/components/Reveal";
 
 /*
  * The root is a fork in the road: two portfolios, one for each audience.
  * /software is the engineering-first one, /devrel the community-first one.
  */
+// Wide display face for the 3D name. Loaded here so it stays off other routes.
+const nameFont = Unbounded({
+  variable: "--font-name",
+  subsets: ["latin"],
+  weight: ["700"],
+});
+
 const paths = [
   {
     href: "/software",
@@ -28,12 +38,15 @@ const paths = [
 
 export default function Landing() {
   return (
-    <main className="relative z-10 mx-auto flex min-h-screen max-w-5xl flex-col justify-center px-6 py-20">
-      <p className="label text-muted">Ransom Eze</p>
-      <h1 className="mt-4 max-w-3xl font-display text-5xl font-bold tracking-tight text-ink text-balance sm:text-6xl">
-        Engineer and developer advocate. Which side are you here for?
-      </h1>
+    <main className={`${nameFont.variable} relative z-10 mx-auto flex min-h-screen max-w-5xl flex-col justify-center px-6 py-20`}>
+      <AnimatedName />
+      <Reveal delay={0.7} mode="blur" onMount>
+        <h2 className="mt-6 max-w-xl text-lg leading-relaxed text-muted text-balance sm:text-xl">
+          Engineer and developer advocate. Which side are you here for?
+        </h2>
+      </Reveal>
 
+      <Reveal delay={0.85} onMount>
       <div className="mt-12 grid gap-4 md:grid-cols-2">
         {paths.map((p) => (
           <Link
@@ -53,6 +66,7 @@ export default function Landing() {
           </Link>
         ))}
       </div>
+      </Reveal>
     </main>
   );
 }

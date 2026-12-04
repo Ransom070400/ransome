@@ -11,6 +11,8 @@ interface RevealProps {
   className?: string;
   mode?: Mode;
   y?: number;
+  /** Play on mount instead of on scroll — for content above the fold. */
+  onMount?: boolean;
 }
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -38,14 +40,16 @@ export default function Reveal({
   className,
   mode = "up",
   y = 28,
+  onMount = false,
 }: RevealProps) {
   return (
     <motion.div
       className={className}
       variants={variants(mode, y)}
       initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, margin: "-80px" }}
+      {...(onMount
+        ? { animate: "show" }
+        : { whileInView: "show", viewport: { once: true, margin: "-80px" } })}
       transition={{ duration: 0.7, delay, ease }}
     >
       {children}
